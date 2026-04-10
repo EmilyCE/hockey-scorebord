@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline Hockey Scorebord Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="appRoot">
+    <div class="brand-overlay" id="brandOverlay">RED LIONS</div>
+    <img id="bgLogo" class="bg-logo hidden" alt="achtergrond logo" />
+
+    <div class="topbar">
+      <div class="panel">
+        <div class="settings-grid">
+          <label>Scherm
+            <select id="themeSelect">
+              <option value="redlions">Rood - Red Lions</option>
+              <option value="ducks">Groen - Waterloo Ducks</option>
+              <option value="neutral">Wit - Neutraal</option>
+            </select>
+          </label>
+
+          <label>Team A naam
+            <input id="teamAName" value="Team A" />
+          </label>
+
+          <label>Team B naam
+            <input id="teamBName" value="Team B" />
+          </label>
+
+          <label>Team A kleur
+            <select id="teamAColor"></select>
+          </label>
+
+          <label>Team B kleur
+            <select id="teamBColor"></select>
+          </label>
+
+          <label>PC bonus vanaf
+            <select id="pcThreshold">
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="timers">
+      <div class="panel timer-display">
+        <div class="timer-label">Wedstrijdklok</div>
+        <div class="big-time" id="mainClock">15:00</div>
+        <div class="settings-grid small-grid">
+          <label>Minuten
+            <input type="number" id="mainMinutes" min="0" max="99" value="15" />
+          </label>
+          <label>Seconden
+            <input type="number" id="mainSeconds" min="0" max="59" value="0" />
+          </label>
+          <label>Toeter
+            <select id="hornToggle">
+              <option value="on" selected>Aan</option>
+              <option value="off">Uit</option>
+            </select>
+          </label>
+        </div>
+        <div class="timer-controls wide-controls">
+          <button class="btn-good" id="mainStartBtn">Start</button>
+          <button class="btn-soft" id="mainPauseBtn">Stop</button>
+          <button class="btn-danger" id="mainResetBtn">Reset</button>
+        </div>
+      </div>
+
+      <div class="panel timer-display">
+        <div class="timer-label" id="eventLabelDisplay">Event aftelklok</div>
+        <div class="small-time" id="eventClock">00:30</div>
+        <div class="settings-grid">
+          <label>Naam eventklok
+            <input type="text" id="eventLabelInput" value="Event aftelklok" />
+          </label>
+          <label>Minuten
+            <input type="number" id="eventMinutes" min="0" max="30" value="0" />
+          </label>
+          <label>Seconden
+            <input type="number" id="eventSeconds" min="0" max="59" value="30" />
+          </label>
+        </div>
+        <div class="timer-controls">
+          <button class="btn-good" id="eventStartBtn">Start</button>
+          <button class="btn-soft" id="eventPauseBtn">Stop</button>
+          <button class="btn-danger" id="eventResetBtn">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="scoreboard">
+        <div class="team-card" id="teamACard">
+          <div>
+            <div class="team-name" id="teamANameDisplay">Team A</div>
+            <div class="team-score" id="teamAScore">0</div>
+            <div class="score-buttons">
+              <button data-team="A" data-points="1">+1</button>
+              <button data-team="A" data-points="2">+2</button>
+              <button data-team="A" data-points="3">+3</button>
+              <button data-team="A" data-points="4">+4</button>
+              <button data-team="A" data-points="5">+5</button>
+            </div>
+          </div>
+          <div>
+            <div class="meta-grid">
+              <div class="mini-box">
+                <div class="mini-label">Penalty Corners</div>
+                <div class="mini-value" id="teamAPC">0</div>
+              </div>
+              <div class="mini-box">
+                <div class="mini-label">PC bonuspunten</div>
+                <div class="mini-value" id="teamABonus">0</div>
+              </div>
+            </div>
+            <div class="pc-buttons">
+              <button class="btn-soft" data-pc-team="A">PC +1</button>
+              <button class="btn-soft" data-minus-team="A">-1 punt</button>
+              <button class="btn-soft" data-pc-reset-team="A">Reset PC</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="team-card" id="teamBCard">
+          <div>
+            <div class="team-name" id="teamBNameDisplay">Team B</div>
+            <div class="team-score" id="teamBScore">0</div>
+            <div class="score-buttons">
+              <button data-team="B" data-points="1">+1</button>
+              <button data-team="B" data-points="2">+2</button>
+              <button data-team="B" data-points="3">+3</button>
+              <button data-team="B" data-points="4">+4</button>
+              <button data-team="B" data-points="5">+5</button>
+            </div>
+          </div>
+          <div>
+            <div class="meta-grid">
+              <div class="mini-box">
+                <div class="mini-label">Penalty Corners</div>
+                <div class="mini-value" id="teamBPC">0</div>
+              </div>
+              <div class="mini-box">
+                <div class="mini-label">PC bonuspunten</div>
+                <div class="mini-value" id="teamBBonus">0</div>
+              </div>
+            </div>
+            <div class="pc-buttons">
+              <button class="btn-soft" data-pc-team="B">PC +1</button>
+              <button class="btn-soft" data-minus-team="B">-1 punt</button>
+              <button class="btn-soft" data-pc-reset-team="B">Reset PC</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card-box">
+          <div class="card-title" id="teamACardsTitle">Team A kaarten</div>
+          <div class="stack">
+            <div class="summary-row two-summary">
+              <div class="summary-item"><div class="value" id="teamAYellowCount">0</div><div class="label">Gele kaarten</div></div>
+              <div class="summary-item"><div class="value" id="teamAGreenCount">0</div><div class="label">Groene kaarten</div></div>
+            </div>
+            <div class="summary-row two-summary">
+              <div class="summary-item"><div class="value" id="teamAYellowTimer">00:00</div><div class="label">Geel timer</div></div>
+              <div class="summary-item"><div class="value" id="teamAGreenTimer">00:00</div><div class="label">Groen timer</div></div>
+            </div>
+            <div class="settings-grid two-col">
+              <label>Geel duur (sec)
+                <input type="number" id="teamAYellowDuration" min="1" max="900" value="300" />
+              </label>
+              <label>Groen duur (sec)
+                <input type="number" id="teamAGreenDuration" min="1" max="900" value="120" />
+              </label>
+            </div>
+            <div class="card-row">
+              <button class="btn-soft" id="teamAAddYellow">+ Geel</button>
+              <button class="btn-soft" id="teamAAddGreen">+ Groen</button>
+              <button class="btn-danger" id="teamAResetCards">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div class="card-title" id="teamBCardsTitle">Team B kaarten</div>
+          <div class="stack">
+            <div class="summary-row two-summary">
+              <div class="summary-item"><div class="value" id="teamBYellowCount">0</div><div class="label">Gele kaarten</div></div>
+              <div class="summary-item"><div class="value" id="teamBGreenCount">0</div><div class="label">Groene kaarten</div></div>
+            </div>
+            <div class="summary-row two-summary">
+              <div class="summary-item"><div class="value" id="teamBYellowTimer">00:00</div><div class="label">Geel timer</div></div>
+              <div class="summary-item"><div class="value" id="teamBGreenTimer">00:00</div><div class="label">Groen timer</div></div>
+            </div>
+            <div class="settings-grid two-col">
+              <label>Geel duur (sec)
+                <input type="number" id="teamBYellowDuration" min="1" max="900" value="300" />
+              </label>
+              <label>Groen duur (sec)
+                <input type="number" id="teamBGreenDuration" min="1" max="900" value="120" />
+              </label>
+            </div>
+            <div class="card-row">
+              <button class="btn-soft" id="teamBAddYellow">+ Geel</button>
+              <button class="btn-soft" id="teamBAddGreen">+ Groen</button>
+              <button class="btn-danger" id="teamBResetCards">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="summary-row">
+          <div class="summary-item">
+            <div class="value" id="leaderText">Gelijk</div>
+            <div class="label">Stand</div>
+          </div>
+          <div class="summary-item">
+            <div class="value" id="pcRuleText">3 PC = +1</div>
+            <div class="label">Penalty corner regel</div>
+          </div>
+          <div class="summary-item">
+            <div class="value" id="totalPoints">0 - 0</div>
+            <div class="label">Totaal</div>
+          </div>
+        </div>
+        <div class="row-buttons">
+          <button class="btn-danger" id="resetScoresBtn">Reset scores</button>
+          <button class="btn-danger" id="resetAllBtn">Reset alles</button>
+          <button class="btn-soft" id="swapTeamsBtn">Wissel teams</button>
+          <button class="btn-primary" id="openPresenterBtn">Open output scherm</button>
+          <button class="btn-primary" id="fullscreenBtn">Volledig scherm</button>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        Volledig offline scorebord. Zet op iPad/iPhone bij voorkeur via Safari op je beginscherm.
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
